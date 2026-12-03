@@ -16,7 +16,7 @@
 
 ## 2. 作品简介与科学问题
 
-《溯水而上：这片水，来自哪里？》围绕河流位置与上游来水范围的联系，使用真实 Global Watersheds API 数据，把汉江、莱茵河、密西西比河、亚马孙河、尼罗河与墨累河的八个出口案例放到世界地图上。用户选择位置后，可查看集水区、河网与出口，按河流级别分阶段认识干支流；通过 A/B 交集、差集和面积，比较汉江及莱茵河上下游的嵌套关系，再与异洲河流对照。可切换卫星与一级行政区地图，查看河线、湖面或集水区涉及的省州名单；中国省界待权威资料，汉江提供官方参考。预设数据在本地静态打包，原始几何用于等积投影分析，显示副本独立简化；在线接口不可用时仍可完成核心学习。
+《溯水而上：这片水，来自哪里？》围绕河流位置与上游来水范围的联系，使用真实 Global Watersheds API 数据，把汉江、莱茵河、密西西比河、亚马孙河、尼罗河与墨累河的八个出口案例放到世界地图上。用户搜索河流或湖泊后，可查看集水区、河网与出口，按河流级别分阶段认识干支流；通过 A/B 交集、差集和面积，比较汉江及莱茵河上下游的嵌套关系，再与异洲河流对照。可切换卫星与一级行政区地图，查看河线、湖面或集水区涉及的省州名单；中国省界待权威资料，汉江提供官方参考。预设数据在本地静态打包，原始几何用于等积投影分析，显示副本独立简化；在线接口不可用时仍可完成核心学习。
 
 - 数据来源与年份：Global Watersheds / MERIT-Hydro、MERIT-Basins，获取于 2026-12-03，获取时间不是观测年份。背景为 Esri 真实卫星/地形、NASA GIBS Blue Marble 复合影像，以及五个非中国国家的 Natural Earth 内部行政线。参数、原始响应及处理记录均在 data/。
 - 核心技术栈：React + TypeScript + Vite + Leaflet；Python / Shapely / pyproj 预处理；EPSG:6933 等积面积与 GEOS 集合运算。
@@ -24,7 +24,7 @@
 
 ## 3. 作品核心截图
 
-请将仓库 docs/screenshots/ 中的 real-basemap.jpg、han-comparison.jpg、lake-search.jpg 三张实际截图拖入 Issue 正文。为避免误称已上传附件，此处不伪造 GitHub user-attachments 链接。
+请将仓库 docs/screenshots/ 中的 search-home.jpg、han-comparison.jpg、fast-admin.jpg 三张实际截图拖入 Issue 正文。为避免误称已上传附件，此处不伪造 GitHub user-attachments 链接。
 
 ## 4. Vibe Mapping 实践日志
 

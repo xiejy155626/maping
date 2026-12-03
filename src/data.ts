@@ -1,3 +1,4 @@
+import compressedData from './compressedData.json' with {type:'json'};
 import type {FeatureCollection,Feature,Geometry} from 'geojson';
 export type FC=FeatureCollection;
 export interface Preset {id:string;name:string;region:string;lat:number;lng:number;note:string;area_km2:number;api_area_km2:string;outlet:[number,number];nearest_network:[number,number];distance_to_network_m:number;river_within_buffer_ratio:number;fetched_at:string;bytes:number;river_count:number;method:string;precision:string;source:string}
@@ -8,7 +9,9 @@ const cache=new Map<string,Promise<unknown>>();
 export function json<T>(path:string,signal?:AbortSignal):Promise<T>{
  const url=import.meta.env.BASE_URL+path;
  if(!signal&&cache.has(url))return cache.get(url) as Promise<T>;
- const promise=fetch(url,{signal}).then(async r=>{if(!r.ok)throw Error(`数据加载失败（HTTP ${r.status}）`);const g=await r.json();if(!g)throw Error('数据为空');return g;});
+ const hash=(compressedData as Record<string,string>)[path];
+ const promise=(async()=>{if(hash&&typeof DecompressionStream!=='undefined'){try{const r=await fetch(url+'.gz?v='+hash,{signal,cache:'force-cache'});if(!r.ok||!r.body)throw Error('encoded resource unavailable');const g=r.headers.get('Content-Encoding')==='gzip'?await r.json():await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();if(!g)throw Error('数据为空');return g;}catch(e){if(signal?.aborted)throw e;}}
+ const r=await fetch(url+(hash?'?v='+hash:''),{signal,cache:hash?'force-cache':'default'});if(!r.ok)throw Error(`数据加载失败（HTTP ${r.status}）`);const g=await r.json();if(!g)throw Error('数据为空');return g;})();
  if(!signal){cache.set(url,promise);promise.catch(()=>cache.delete(url));}return promise;
 }
 export function validate(g:unknown,kind:'watershed'|'rivers'):FC{

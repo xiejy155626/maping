@@ -24,3 +24,5 @@
 .admin-map-note{position:absolute;z-index:450;left:15px;top:60px;padding:5px 8px;background:#faf9f5dc;color:#51695f;font-size:10px;border-radius:3px;pointer-events:none}
 
 .admin-jump{display:inline-flex;align-items:center;min-height:40px;font-size:12px;margin:0 0 10px;color:#126a7e}#admin-regions{scroll-margin-top:15px}
+
+.compare-slots{margin:16px 0 22px}.compare-slots>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:6px 0;padding:10px;font-size:12px;min-height:48px}.compare-slots strong{font-size:17px;color:#096b9b}.compare-slots>button:last-of-type strong{color:#be641d}.compare-slots>button[aria-pressed=true]{background:#edf3ef;border-color:#8eaaa2}.empty-result{padding:30px 0;line-height:1.9}.empty-result h2{font-size:23px;margin:18px 0}.empty-result p{font-size:13px;margin:16px 0}.water-results:empty{display:none}

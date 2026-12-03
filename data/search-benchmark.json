@@ -1,0 +1,8 @@
+{
+  "queries": 50,
+  "preparation_ms": 33.81,
+  "before_ms": 1441.29,
+  "after_ms": 35.27,
+  "speedup": 40.9,
+  "note": "Node local CPU benchmark, same catalog and result rankings; not an end-to-end internet load-time claim."
+}
