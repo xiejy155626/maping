@@ -1,0 +1,12 @@
+{
+  "source": "https://mghydro.com/app/watershed_api",
+  "params": {
+    "lat": 30.61379,
+    "lng": 114.31493,
+    "precision": "low",
+    "simplify": "false",
+    "beautify": "false"
+  },
+  "fetched_at": "2026-12-03T14:23:49.393927+00:00",
+  "error": "('Connection broken: IncompleteRead(359903 bytes read, 290401 more expected)', IncompleteRead(359903 bytes read, 290401 more expected))"
+}

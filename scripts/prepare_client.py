@@ -15,8 +15,8 @@ def rounded(v):
  return v
 def save(p,v):p.write_text(json.dumps(rounded(v),ensure_ascii=False,separators=(',',':')),encoding='utf8')
 full=json.loads((DATA/'water/index.json').read_text(encoding='utf8'))
-fields=['id','kind','name','original_name','names','coordinates','file','inflow_names']
-lean=dict(counts=full['counts'],items=[{k:i[k] for k in fields} for i in full['items']]);save(DATA/'water/search.json',lean)
+fields=['id','kind','name','original_name','names','coordinates','file','trace_file','inflow_names']
+lean=dict(counts=full['counts'],items=[{k:i[k] for k in fields if k in i} for i in full['items']]);save(DATA/'water/search.json',lean)
 fc=json.loads((DATA/'admin1/regions.geojson').read_text(encoding='utf8'));internal=shape(json.loads((DATA/'admin1/internal.geojson').read_text())['features'][0]['geometry']);geoms=[make_valid(shape(f['geometry'])) for f in fc['features']];tree=STRtree(geoms)
 fwd=Transformer.from_crs(4326,6933,always_xy=True).transform;inv=Transformer.from_crs(6933,4326,always_xy=True).transform
 overview=[]
