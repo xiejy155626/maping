@@ -1,2 +1,100 @@
-# maping
-一个可以看到河流和湖泊水系来源的可视化地图
+# 溯水而上：这片水，来自哪里？
+
+世界流域探索 · 中国科学院大学《现代地图学·互联网地图学》2026 课程项目。
+
+作者：谢景怡，202528007610010。学院/研究所：作者尚未提供。
+
+目标仓库：https://github.com/xiejy155626/maping
+
+部署目标：https://xiejy155626.github.io/maping/ （是否已上线，以 docs/VERIFICATION.md 的实际记录为准。）
+
+## 科学问题
+
+一个河流位置的来水来自哪里？上游集水区如何跨越行政管理边界？沿干流下移，两点的集水区怎样嵌套？作品使用真实 Global Watersheds API 数据，连接全球六大洲的八个河流位置。两组上下游案例分别是汉江襄阳—武汉、莱茵河科布伦茨—波恩；其余为密西西比河、亚马孙河、尼罗河、墨累河。
+
+这是河流出口的上游汇水范围，不是湖泊水源溯源、真实水面面积、实测流量或污染输移模型。普通湖泊/陆地点在线查询的结果不能直接解释为整座湖泊的水源。
+
+## 本地运行
+
+需要 Node.js 22.13+、npm。无需密钥，无需 Python 就能运行已有预设。
+
+```sh
+npm ci
+npm run dev
+```
+
+按终端输出打开 localhost 地址，不能双击 index.html 使用 file://。
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+## 使用
+
+- 左侧选择位置，地图自动定位；“重置世界”返回全球，“定位流域”恢复结果范围。
+- “溯水而上”按 Strahler 级别从高到低分阶段揭示完整河段；支持暂停、跳过、重播，切点取消旧动画。不是经核实的拓扑逆流追踪，也不表示流速。
+- A/B 模式选择两个预设，显示 A 独有、B 独有、交集。异洲比较通常交集为 0；同点比较独有范围为 0。
+- 控制集水区、河网、内部行政线开关。行政线仅覆盖美国、德国、巴西、埃及、澳大利亚。中国行政区等待权威边界资料，不采用海外中国政治边界。
+- GeoJSON 导出原始分析几何、完整河网、出口、比较结果和方法元数据。PNG 在当前地图范围重新绘制核心矢量、比例尺、图例、来源和署名，不受远程瓦片 CORS 污染影响。
+- 手机控制区位于地图下方，结果为底部抽屉。Tab、Enter、Space 操作主要控件，地图可用方向键和 +/-。尊重 prefers-reduced-motion。
+- 默认只读取本地静态数据。打开“全球自由选点”并验证浏览器接口后才允许点击—确认查询；在线结果明确标为未经人工核验，暂不参与采用 EPSG:6933 的本地比较。
+
+## 数据与可复现处理
+
+全部原始资料存放于 `data/`，浏览器静态发布副本存放于 `public/data/`。
+
+```text
+data/raw/*.geojson             API 原始响应，未简化
+data/raw/*.meta.json           参数、URL、状态、字节、耗时、时间、SHA256、响应头
+data/raw/rejected/             武汉与维克斯堡首轮误匹配的原始结果
+data/context/                 自然海陆/非中国内部行政线原始下载与来源记录
+data/validation.json           位置检查、投影面积、全部比较面积恒等式
+public/data/*.json             显示用简化数据与点清单
+public/data/analysis/          GeoJSON 导出用原始分析数据
+public/data/comparisons/       36 组交集/差集（含同点），原始几何计算
+scripts/fetch_data.py          顺序获取，成功缓存，间隔 3 秒，无自动重试
+scripts/fetch_context.py       地图背景获取与筛选
+scripts/prepare_data.py        原始几何分析、显示简化、比较预计算与质检
+```
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/fetch_data.py
+python scripts/fetch_context.py
+python scripts/prepare_data.py
+```
+
+网络环境需要直连时，获取脚本可用 `--direct`；它只忽略本机代理环境变量，不是跨域代理。重新运行读取已成功且参数一致的缓存；参数改变时旧响应进入 rejected。失败存 .error.json，需要人工检查后再次运行，不会自动密集重试。
+
+API 文档把 lat/lng 的范围描述对调：本项目 lat=纬度，lng=经度；GeoJSON 为 [经度,纬度]；Leaflet 视图为 [纬度,经度]。`precision=low`、`simplify=false`、`beautify=false`。数据获取日期为 2026-12-03，不能当成水文观测年份。
+
+本地原始几何经 pyproj 从 WGS84 转 EPSG:6933 世界等积投影，必要时 Shapely make_valid；GEOS 做交集与差集，平方米 / 1,000,000 得 km²。面积不是按经纬度平面计算。只对显示副本做 150 m 拓扑保持简化，不用于面积。所有 36 组均验证 A=交集+A独有、B=交集+B独有（误差 <0.01 km²）。显示 Web Mercator 只用于浏览；它不参与面积分析。
+
+在线临时结果使用 Turf 球面测地面积，和本地椭球等积面积方法不同，因此不混用于比较。在线查询顺序请求两个端点，60 秒超时，可取消，15 秒最小间隔，浏览器会话缓存四位小数坐标的成功响应；自由点的河流匹配需要人工复核。若浏览器不支持跨域，禁用在线功能，不使用公共代理。自有代理方案见 docs/PROXY.md。
+
+API 的 outlet_lat/outlet_lng 可能回显点击位置，而不是独立吸附后的河心。地图区分选择实心点、API 虚线出口圈、真实河网上最近点。最近点是质量辅助，不冒充 API 返回出口；量化记录不能代替详细岸线抽检。误匹配纠正过程见 docs/VIBE-MAPPING.md。
+
+## 世界版图表达
+
+全球默认底图是物理海陆轮廓，不绘制任何政治国界，不作中国全国行政专题图。选定非中国区域显示内部行政线，不能用于权威划界。自然轮廓中的小岛受 1:110m 比例尺概化影响。若课程仍要求全球自然地图提供权威世界标准地图背景，需要接入自然资源部标准地图/有合规审图号的底图，并由作者核查；本仓库不会把这项审查伪报为通过。详见 docs/CHECKLIST.md。
+
+## GitHub Pages
+
+1. 将本目录内容放在 `xiejy155626/maping` 仓库根目录并推送到 main。
+2. GitHub 仓库 Settings → Pages → Source 选择 GitHub Actions。
+3. `.github/workflows/pages.yml` 自动 npm ci、测试、生产构建、上传并部署 dist。
+4. Actions 成功后访问 https://xiejy155626.github.io/maping/ 。
+
+Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data/...` 根路径；支持 `/maping/` 仓库子路径。无需服务端路由。
+
+## 课程交付
+
+- docs/ISSUE-SUBMISSION.md：老师指定格式的提交文案；缺失署名单位及未验证项如实保留。
+- docs/VIBE-MAPPING.md：AI 协作与数据/制图纠偏日志，区分用户决策与自动检查。
+- docs/CHECKLIST.md：10 项规范实际状态。
+- docs/VERIFICATION.md：测试证据、截图、发布状态。
+- DATA-LICENSE.md：各数据来源与许可边界；源代码 MIT 不覆盖第三方数据。
+
+课程要求：https://github.com/Jianghao/ucasmap/blob/gh-pages/docs/assignment-2026.md

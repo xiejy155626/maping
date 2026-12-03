@@ -1,0 +1,36 @@
+{
+  "source": "https://mghydro.com/app/watershed_api",
+  "params": {
+    "lat": 30.582,
+    "lng": 114.26,
+    "precision": "low",
+    "simplify": "false",
+    "beautify": "false"
+  },
+  "fetched_at": "2026-12-03T03:17:46.943209+00:00",
+  "status": 200,
+  "seconds": 0.471,
+  "bytes": 3352,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Thu, 03 Dec 2026 03:17:48 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "3352",
+    "Connection": "keep-alive",
+    "Cache-Control": "max-age=2592000",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET",
+    "dissolved_catchments_list-Attribution-Required": "Please credit Global Watersheds, https://mghydro.com",
+    "dissolved_catchments_list-Data-Source": "Global Watersheds - mghydro.com",
+    "dissolved_catchments_list-Usage-Terms": "https://mghydro.com/watershed/terms.html",
+    "Expires": "Sat, 02 Jan 2027 03:17:48 GMT"
+  },
+  "url": "https://mghydro.com/app/watershed_api?lat=30.582&lng=114.26&precision=low&simplify=false&beautify=false",
+  "sha256": "e0eac7f0af1a6dc99e919b37975b5b6320e7f40b4ce485d0ce8baffcc4eed7b6",
+  "feature_count": 1,
+  "properties_sample": {
+    "area_km2": "78",
+    "outlet_lat": 30.582,
+    "outlet_lng": 114.26
+  }
+}
