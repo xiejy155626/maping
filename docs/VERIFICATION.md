@@ -117,3 +117,5 @@ GATE: ERROR。静态扫描无法读取 React 挂载后的正文，检查器的�
 自动验证新增通过：长江支流网络恰有 2,560 个真实 LineString 要素、Strahler 级别 1–8；城市目录存在真实国家/一级行政首府级别；中国教学省界原件哈希与 33 个派生区域一致。当前共 26 项测试全部通过，TypeScript 检查与 Vite 生产构建成功。
 
 演示截图：`docs/screenshots/a-b-comparison-2026-12-04.png` 展示 A/B 直接比较与共同/独有面积；`docs/screenshots/yangtze-branches-2026-12-04.png` 展示长江回溯 30% 时的阶段状态与支流网络说明。
+
+本轮功能提交 `b3433d44dfc42a449c246aa8f0b1c789a7d575bb` 的 GitHub Actions Run 11（ID 47162569121）为 completed / success，build 与 deploy 两个 job 均成功。公网入口 `https://xiejy155626.github.io/maping/` 返回 HTTP 200，页面引用新构建 `assets/index-CRpKxRLF.js`；`data/water/river-Q5413.network.json.gz` 与 `data/admin1/china/provinces.geojson.gz` 也分别返回 HTTP 200。该检查确认仓库子路径、压缩资源和新界面均可由 GitHub Pages 提供。
