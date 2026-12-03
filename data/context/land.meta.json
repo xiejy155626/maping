@@ -1,6 +1,7 @@
 {
   "source": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
-  "fetched_at": "2026-12-03T03:39:06.193247+00:00",
+  "fetched_at": "2026-12-03T03:38:26.916406+00:00",
+  "processed_at": "2026-12-03T03:51:37.378190+00:00",
   "sha256": "1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de",
   "processing": "Physical coastlines; internal ADM1 lines limited to USA DEU BRA AUS EGY; NO country borders, NO China boundaries",
   "license": "Natural Earth public domain"

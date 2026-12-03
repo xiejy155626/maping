@@ -24,5 +24,5 @@ for name,url in sources:
   features.append(dict(type='Feature',geometry=mapping(geom),properties={'name':props.get('NAME',props.get('name',''))}))
  fc=dict(type='FeatureCollection',features=features)
  (ROOT/'public/data'/f'{name}.geojson').write_text(json.dumps(fc,separators=(',',':')),encoding='utf-8')
- (out/f'{name}.meta.json').write_text(json.dumps(dict(source=url,fetched_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),processing='Physical coastlines; internal ADM1 lines limited to USA DEU BRA AUS EGY; NO country borders, NO China boundaries',license='Natural Earth public domain'),indent=2),encoding='utf-8')
+ (out/f'{name}.meta.json').write_text(json.dumps(dict(source=url,fetched_at=datetime.datetime.fromtimestamp(target.stat().st_mtime,datetime.timezone.utc).isoformat(),processed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),processing='Physical coastlines; internal ADM1 lines limited to USA DEU BRA AUS EGY; NO country borders, NO China boundaries',license='Natural Earth public domain'),indent=2),encoding='utf-8')
  print(name,len(features),flush=True)

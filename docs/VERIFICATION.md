@@ -44,7 +44,10 @@ npm test：5 个测试通过。npm run build：TypeScript 与 Vite 生产构建�
 
 ## 发布状态
 
-目标仓库 xiejy155626/maping。用户已表示重新连接 GitHub，但当前聊天旧 GitHub 工具返回 Unknown tool；本机 Git 未找到可用登录凭据。正在处理设备登录。尚未取得远端提交与 Pages 成功证据，不能宣称已上线。
+已上传至 https://github.com/xiejy155626/maping ，保留原初始提交历史。用户通过官方 Git Credential Manager 完成设备登录，身份核对为 xiejy155626。首次发布提交 59bd4079203df07ccf09a8b4089b1f7962b835ad 的 Actions #47030876703 已 completed / success：
+https://github.com/xiejy155626/maping/actions/runs/47030876703
+
+公网：https://xiejy155626.github.io/maping/ 。后续 main 提交自动构建；最终公网检查另随交付报告保留，不把排队状态当作成功。
 
 ## 截图
 

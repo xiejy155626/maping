@@ -33,6 +33,8 @@ test('upstream Han and Rhine basins are subsets, unrelated continents are disjoi
 });
 test('empty/error/non-GeoJSON responses cannot masquerade as results',()=>{
  for(const g of [null,{},'',{type:'FeatureCollection',features:[]},{type:'FeatureCollection',features:[{geometry:{type:'Point',coordinates:[0,0]}}]}])assert.throws(()=>validate(g,'watershed'));
+ assert.throws(()=>validate({type:'FeatureCollection',features:[{geometry:{type:'Polygon',coordinates:[]}}]},'watershed'));
+ assert.throws(()=>validate({type:'FeatureCollection',features:[{geometry:{type:'LineString',coordinates:[[200,30],[201,31]]}}]},'rivers'));
 });
 test('animation reveals deterministic complete Strahler groups, including disconnected reaches',()=>{
  const g=read('public/data/han-wuhan.json').rivers;

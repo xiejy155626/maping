@@ -21,8 +21,8 @@ function App(){
  const [drawer,setDrawer]=useState(false),[help,setHelp]=useState(false),[online,setOnline]=useState(false),[cors,setCors]=useState<'idle'|'testing'|'ok'|'failed'>('idle'),[pending,setPending]=useState<[number,number]|null>(null),[live,setLive]=useState<Preset|null>(null),[notice,setNotice]=useState(''),[exporting,setExporting]=useState(false);
  const liveCache=useRef(new Map<string,{p:Preset;data:Basin}>()),liveAbort=useRef<AbortController|null>(null),lastQuery=useRef(0),autoFit=useRef(false);
  const pa=live??points.find(p=>p.id===a),pb=points.find(p=>p.id===b);
- const select=(p:Preset)=>{liveAbort.current?.abort();setLive(null);setPending(null);setPlaying(false);setStage(1);setError('');autoFit.current=true;if(compare&&target==='B')setB(p.id);else setA(p.id);};selection.current=select;
- clickRef.current=p=>{if(online){setPending(p);setNotice('已标记点击位置；点击“查询此处”后才会请求接口。');}};
+ const select=(p:Preset)=>{liveAbort.current?.abort();liveAbort.current=null;setLive(null);setPending(null);setPlaying(false);setStage(1);setError('');autoFit.current=true;if(compare&&target==='B')setB(p.id);else setA(p.id);};selection.current=select;
+ clickRef.current=p=>{if(online){if(p[0]<-180||p[0]>180||p[1]<-60||p[1]>85){setNotice('在线查询支持纬度 -60° 至 85°、经度 -180° 至 180°；请在有效区域选点。');return;}setPending(p);setNotice('已标记点击位置；点击“查询此处”后才会请求接口。');}};
  useEffect(()=>{const change=()=>{setReduced(motion.matches);if(motion.matches){setPlaying(false);setStage(1);}};motion.addEventListener('change',change);return()=>motion.removeEventListener('change',change);},[]);
  useEffect(()=>{
   if(!mapEl.current)return;
@@ -54,7 +54,7 @@ function App(){
   if(pending)L.circleMarker([pending[1],pending[0]],{radius:8,color:'#b34b17',weight:3,fillOpacity:.25}).addTo(group!);
   if(autoFit.current&&da&&!loading&&da.meta?.id===(live?.id??a)&&(!compare||db?.meta?.id===b)){const geo=compare&&db?featureCollection([...da.watershed.features,...db.watershed.features]):da.watershed;const bounds=L.geoJSON(geo).getBounds();if(bounds.isValid())m.fitBounds(bounds,{padding:[30,30],maxZoom:10,animate:!reduced});autoFit.current=false;}
  },[da,db,comp,points,a,b,compare,pa,pb,river,basin,stage,pending,loading,reduced]);
- useEffect(()=>()=>liveAbort.current?.abort(),[]);
+ useEffect(()=>()=>liveAbort.current?.abort(),[]);useEffect(()=>{if(compare)setOnline(false);},[compare,cors]);
  useEffect(()=>{if(!help)return;const previous=document.activeElement as HTMLElement|null;const handle=(e:KeyboardEvent)=>{if(e.key==='Escape'){setHelp(false);return;}if(e.key==='Tab'){const els=Array.from(document.querySelectorAll<HTMLElement>('.modal button,.modal a'));if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};document.addEventListener('keydown',handle);return()=>{document.removeEventListener('keydown',handle);previous?.focus();};},[help]);
  const reset=()=>{map.current?.fitBounds(world,{animate:!reduced,padding:[15,15]});};
  const focus=()=>{if(da)map.current?.fitBounds(L.geoJSON(compare&&db?featureCollection([...da.watershed.features,...db.watershed.features]):da.watershed).getBounds(),{padding:[30,30],animate:!reduced});};

@@ -15,6 +15,11 @@ export function validate(g:unknown,kind:'watershed'|'rivers'):FC{
  const fc=g as FC;
  const types=kind==='watershed'?['Polygon','MultiPolygon']:['LineString','MultiLineString'];
  if(fc?.type!=='FeatureCollection'||!fc.features?.length||fc.features.some(f=>!f.geometry||!types.includes(f.geometry.type)))throw Error('接口返回空数据或不支持的 GeoJSON 结构');
+ const position=(p:unknown):boolean=>Array.isArray(p)&&p.length>=2&&typeof p[0]==='number'&&typeof p[1]==='number'&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+ const line=(p:unknown):boolean=>Array.isArray(p)&&p.length>=2&&p.every(position);
+ const ring=(p:unknown):boolean=>line(p)&&Array.isArray(p)&&p.length>=4&&p[0][0]===p[p.length-1][0]&&p[0][1]===p[p.length-1][1];
+ const polygon=(p:unknown):boolean=>Array.isArray(p)&&p.length>0&&p.every(ring);
+ for(const f of fc.features){const g=f.geometry;let valid=false;if(g.type==='Polygon')valid=polygon(g.coordinates);if(g.type==='MultiPolygon')valid=g.coordinates.length>0&&g.coordinates.every(polygon);if(g.type==='LineString')valid=line(g.coordinates);if(g.type==='MultiLineString')valid=g.coordinates.length>0&&g.coordinates.every(line);if(!valid)throw Error('接口返回空几何或无效经纬度');}
  return fc;
 }
 export const fmt=(n:number)=>n.toLocaleString('zh-CN',{maximumFractionDigits:1});

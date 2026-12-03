@@ -6,7 +6,7 @@
 
 目标仓库：https://github.com/xiejy155626/maping
 
-部署目标：https://xiejy155626.github.io/maping/ （是否已上线，以 docs/VERIFICATION.md 的实际记录为准。）
+在线演示：https://xiejy155626.github.io/maping/ （GitHub Actions 已成功发布，验证记录见 docs/VERIFICATION.md。）
 
 ## 科学问题
 

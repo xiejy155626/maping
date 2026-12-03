@@ -1,6 +1,7 @@
 {
   "source": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces_lines.zip",
-  "fetched_at": "2026-12-03T03:39:07.295928+00:00",
+  "fetched_at": "2026-12-03T03:38:34.235708+00:00",
+  "processed_at": "2026-12-03T03:51:38.427929+00:00",
   "sha256": "86acd56ce6c0e47f5fa79725591533b5766f26d6ed1437b086f2b8d4028fe456",
   "processing": "Physical coastlines; internal ADM1 lines limited to USA DEU BRA AUS EGY; NO country borders, NO China boundaries",
   "license": "Natural Earth public domain"
