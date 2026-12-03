@@ -27,3 +27,11 @@ Natural Earth：https://www.naturalearthdata.com/about/terms-of-use/ ，公共�
 ## 开源依赖
 
 React、Vite、TypeScript、Turf 等依赖使用各自许可证；Leaflet 为 BSD-2-Clause。精确版本锁定于 package-lock.json。通过 npm 安装时保留各包 LICENSE。
+
+## 真实影像与地形底图（用户反馈后的修订）
+
+- Esri World Imagery：https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer 。服务版权字段为 Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community。按在线瓦片服务显示并署名，未把 Esri 瓦片打包或批量镜像。
+- Esri World Shaded Relief：https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer ，服务返回 Copyright:(c) 2014 Esri。仅为背景，不参与面积分析。
+- 本地真实背景：NASA GIBS 的 BlueMarble_ShadedRelief_Bathymetry 复合影像，通过 https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi 的标准 WMS GetMap 获取。官方访问文档：https://nasa-gibs.github.io/gibs-api-docs/gis-usage/ 。感谢 NASA Global Imagery Browse Services (GIBS), NASA/GSFC/EOSDIS。影像非实时观测；无 NASA 商标/背书声明，源数据权利按原提供者政策。
+- 仅缓存全球概览与八个预设流域的九张有限 WMS 地图，逐个请求、成功缓存。原始 JPEG 不作艺术修改。data/basemaps/*.json 保存精确 URL、图层、EPSG:3857 BBOX、像素尺寸、获取时间、状态码、SHA256、字节与响应头。Leaflet 使用对应真实地理范围，不凭目测拉伸或假定位。
+- PNG 导出包含已实际加载的 NASA 影像和可用 Esri 瓦片，保留署名。底图分辨率与显示简化都不能冒充独立的高精度定位证据。

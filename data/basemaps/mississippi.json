@@ -1,0 +1,55 @@
+{
+  "source": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&SRS=EPSG%3A3857&BBOX=-15295196.23332146%2C2391206.567849917%2C-6053191.508735939%2C8640141.337069694&WIDTH=2200&HEIGHT=1488&FORMAT=image%2Fjpeg&STYLES=",
+  "params": {
+    "SERVICE": "WMS",
+    "REQUEST": "GetMap",
+    "VERSION": "1.1.1",
+    "LAYERS": "BlueMarble_ShadedRelief_Bathymetry",
+    "SRS": "EPSG:3857",
+    "BBOX": "-15295196.23332146,2391206.567849917,-6053191.508735939,8640141.337069694",
+    "WIDTH": 2200,
+    "HEIGHT": 1488,
+    "FORMAT": "image/jpeg",
+    "STYLES": ""
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "image/jpeg",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Thu, 03 Dec 2026 05:35:12 GMT",
+    "X-Content-Type-Options": "nosniff",
+    "X-XSS-Protection": "1; mode=block",
+    "Server": "ServerTokens ProductOnly",
+    "Pragma": "no-cache",
+    "Expires": "Thu, 1 Jan 1970 00:00:00 GMT",
+    "Cache-Control": "max-age=0, no-store, no-cache, must-revalidate",
+    "Access-Control-Allow-Origin": "*",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-Request-Id": "yyoS-qi7mjeQVJLNeniqmzI8cFjCJBPVRDxZMiJi1B5g-oojVP1Hpw==",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 5f76a377af8fb41688aa272ec65d30ba.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "LAX54-P11",
+    "X-Amz-Cf-Id": "yyoS-qi7mjeQVJLNeniqmzI8cFjCJBPVRDxZMiJi1B5g-oojVP1Hpw=="
+  },
+  "fetched_at": "2026-12-03T05:35:11.610710+00:00",
+  "seconds": 1.435,
+  "bytes": 398055,
+  "sha256": "b88d819b2ead3c7ad076b5a096b52988af936d468f01d2ccdf065d2f35c56233",
+  "bounds": [
+    [
+      20.994363999999994,
+      -137.3990855
+    ],
+    [
+      61.062296,
+      -54.376744499999994
+    ]
+  ],
+  "file": "data/basemaps/mississippi.jpg",
+  "crs": "EPSG:3857",
+  "attribution": "Imagery provided by NASA Global Imagery Browse Services (GIBS), NASA/GSFC/EOSDIS",
+  "description": "Blue Marble composite imagery with shaded relief and bathymetry; not real-time observations; no hydrological geometry generated from this raster."
+}

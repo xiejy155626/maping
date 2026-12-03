@@ -36,7 +36,7 @@
 
 ## 自动测试与构建
 
-npm test：5 个测试通过。npm run build：TypeScript 与 Vite 生产构建通过，无构建警告。资源按需读取；未使用 CDN 运行时依赖，外部底图失败不影响核心。
+npm test：6 个测试通过（包括 NASA 原始 JPEG 哈希与地理范围）。npm run build：TypeScript 与 Vite 生产构建通过，无构建警告。资源按需读取；未使用 CDN 运行时依赖，外部底图失败不影响核心。
 
 ## GitHub Pages 子路径
 
@@ -61,3 +61,11 @@ https://github.com/xiejy155626/maping/actions/runs/47030876703
 ## 设计技能检查限制
 
 GATE: ERROR。静态扫描无法读取 React 挂载后的正文，检查器的独立 Chrome 未能启动，因此该技能门禁未完成。已改用实际浏览器进行页面、子路径、截图、响应式和导出检查；不宣称技能门禁通过。
+
+## 公网连接与真实底图后续修订
+
+最终版发布前，5c87260b4e147a68c5cb97488500e215113ef180 的 Actions #47031123790 已 completed/success。当前网络访问 github.io 的浏览器出现 ERR_CONNECTION_CLOSED，Python 直连/既有代理也失败，因此不能声称已经完成独立公网可访问验证；部署服务成功和本机连接可达性分别记录。
+
+用户要求真实底图后，接入 Esri 卫星/地形，服务端两个测试瓦片均 HTTP 200 且 Access-Control-Allow-Origin:*；内置浏览器在线瓦片未加载，显示明确降级提示。为解决真实背景可用性，增加九张 NASA GIBS WMS EPSG:3857 有限区域原始 JPEG；NASA 本地真实影像已在浏览器实际显示，汉江地形与水文叠加可见；较粗全球图和区域图的边缘经过扩大缓存范围处理。PNG 和最终截图随最终修订检查。
+
+真实底图最终实测：NASA 缓存模式下汉江区域地形影像可见，河网白色描边可辨；浏览器已实际完成新版 PNG 下载，导出文件通过 Pillow PNG 结构验证。截图 real-basemap.jpg、导出 real-basemap-export.png 均已保存。在线 Esri 失败时 NASA 本地真实影像继续可用；未将其标为实时影像。

@@ -37,7 +37,7 @@ npm run preview
 - “溯水而上”按 Strahler 级别从高到低分阶段揭示完整河段；支持暂停、跳过、重播，切点取消旧动画。不是经核实的拓扑逆流追踪，也不表示流速。
 - A/B 模式选择两个预设，显示 A 独有、B 独有、交集。异洲比较通常交集为 0；同点比较独有范围为 0。
 - 控制集水区、河网、内部行政线开关。行政线仅覆盖美国、德国、巴西、埃及、澳大利亚。中国行政区等待权威边界资料，不采用海外中国政治边界。
-- GeoJSON 导出原始分析几何、完整河网、出口、比较结果和方法元数据。PNG 在当前地图范围重新绘制核心矢量、比例尺、图例、来源和署名，不受远程瓦片 CORS 污染影响。
+- GeoJSON 导出原始分析几何、完整河网、出口、比较结果和方法元数据。PNG 在当前地图范围绘制已成功加载且满足 CORS 的真实在线瓦片、本地 NASA 影像、核心矢量、比例尺、图例、来源和署名；不可用瓦片不会污染整张 Canvas。
 - 手机控制区位于地图下方，结果为底部抽屉。Tab、Enter、Space 操作主要控件，地图可用方向键和 +/-。尊重 prefers-reduced-motion。
 - 默认只读取本地静态数据。打开“全球自由选点”并验证浏览器接口后才允许点击—确认查询；在线结果明确标为未经人工核验，暂不参与采用 EPSG:6933 的本地比较。
 
@@ -55,7 +55,10 @@ public/data/*.json             显示用简化数据与点清单
 public/data/analysis/          GeoJSON 导出用原始分析数据
 public/data/comparisons/       36 组交集/差集（含同点），原始几何计算
 scripts/fetch_data.py          顺序获取，成功缓存，间隔 3 秒，无自动重试
-scripts/fetch_context.py       地图背景获取与筛选
+scripts/fetch_context.py       海陆与内部行政线获取与筛选
+scripts/fetch_basemaps.py      NASA GIBS 九张真实影像顺序缓存与溯源
+data/basemaps/                NASA WMS 请求、边界、时间、响应头及 SHA256
+public/data/basemaps/         本地真实 NASA JPEG 与地理范围清单
 scripts/prepare_data.py        原始几何分析、显示简化、比较预计算与质检
 ```
 
@@ -64,6 +67,7 @@ python -m pip install -r requirements.txt
 python scripts/fetch_data.py
 python scripts/fetch_context.py
 python scripts/prepare_data.py
+python scripts/fetch_basemaps.py
 ```
 
 网络环境需要直连时，获取脚本可用 `--direct`；它只忽略本机代理环境变量，不是跨域代理。重新运行读取已成功且参数一致的缓存；参数改变时旧响应进入 rejected。失败存 .error.json，需要人工检查后再次运行，不会自动密集重试。
@@ -78,7 +82,7 @@ API 的 outlet_lat/outlet_lng 可能回显点击位置，而不是独立吸附�
 
 ## 世界版图表达
 
-全球默认底图是物理海陆轮廓，不绘制任何政治国界，不作中国全国行政专题图。选定非中国区域显示内部行政线，不能用于权威划界。自然轮廓中的小岛受 1:110m 比例尺概化影响。若课程仍要求全球自然地图提供权威世界标准地图背景，需要接入自然资源部标准地图/有合规审图号的底图，并由作者核查；本仓库不会把这项审查伪报为通过。详见 docs/CHECKLIST.md。
+全球默认调用 Esri World Imagery 真实卫星瓦片，可切换 Esri World Shaded Relief 真实地形晕渲；全球和八个预设区域另打包 NASA GIBS Blue Marble 真实复合影像，在线失败时仍有真实背景。NASA 复合影像不是实时观测，放大细节仍受产品分辨率限制。不绘制政治国界或中国全国行政专题图。选定非中国区域显示内部行政线，不能用于权威划界。自然轮廓中的小岛受 1:110m 比例尺概化影响。若课程仍要求全球自然地图提供权威世界标准地图背景，需要接入自然资源部标准地图/有合规审图号的底图，并由作者核查；本仓库不会把这项审查伪报为通过。详见 docs/CHECKLIST.md。
 
 ## GitHub Pages
 
@@ -98,3 +102,7 @@ Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data
 - DATA-LICENSE.md：各数据来源与许可边界；源代码 MIT 不覆盖第三方数据。
 
 课程要求：https://github.com/Jianghao/ucasmap/blob/gh-pages/docs/assignment-2026.md
+
+## 真实底图修订
+
+用户指出粗海陆轮廓像自绘示意图后，底图已改为真实遥感和地形服务。Esri 为在线第三方服务，未打包或批量缓存 Esri 瓦片；NASA GIBS 通过标准 WMS EPSG:3857 获取有限区域的复合影像，原响应存 JPEG，位置由真实请求 BBOX 决定，不使用生成式图像或手绘地形。

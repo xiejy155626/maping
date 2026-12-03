@@ -1,0 +1,55 @@
+{
+  "source": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&SRS=EPSG%3A3857&BBOX=11216138.340421947%2C3200017.725118053%2C13316264.023855148%2C4407999.387999535&WIDTH=2200&HEIGHT=1265&FORMAT=image%2Fjpeg&STYLES=",
+  "params": {
+    "SERVICE": "WMS",
+    "REQUEST": "GetMap",
+    "VERSION": "1.1.1",
+    "LAYERS": "BlueMarble_ShadedRelief_Bathymetry",
+    "SRS": "EPSG:3857",
+    "BBOX": "11216138.340421947,3200017.725118053,13316264.023855148,4407999.387999535",
+    "WIDTH": 2200,
+    "HEIGHT": 1265,
+    "FORMAT": "image/jpeg",
+    "STYLES": ""
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "image/jpeg",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Thu, 03 Dec 2026 05:35:02 GMT",
+    "X-Content-Type-Options": "nosniff",
+    "X-XSS-Protection": "1; mode=block",
+    "Server": "ServerTokens ProductOnly",
+    "Pragma": "no-cache",
+    "Expires": "Thu, 1 Jan 1970 00:00:00 GMT",
+    "Cache-Control": "max-age=0, no-store, no-cache, must-revalidate",
+    "Access-Control-Allow-Origin": "*",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-Request-Id": "dmbas0-_2wcorkvUT-vgssDWhUaGlJ3i0fkkf1sSNK9TBPKSxXlYsQ==",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 5f76a377af8fb41688aa272ec65d30ba.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "LAX54-P11",
+    "X-Amz-Cf-Id": "dmbas0-_2wcorkvUT-vgssDWhUaGlJ3i0fkkf1sSNK9TBPKSxXlYsQ=="
+  },
+  "fetched_at": "2026-12-03T05:35:01.088925+00:00",
+  "seconds": 1.581,
+  "bytes": 458966,
+  "sha256": "e8e12bd8c439386a14ecfe4828bbe3a39476a9791359e61254affe64c5e2522d",
+  "bounds": [
+    [
+      27.611,
+      100.75628499999999
+    ],
+    [
+      36.7765,
+      119.622035
+    ]
+  ],
+  "file": "data/basemaps/han-wuhan.jpg",
+  "crs": "EPSG:3857",
+  "attribution": "Imagery provided by NASA Global Imagery Browse Services (GIBS), NASA/GSFC/EOSDIS",
+  "description": "Blue Marble composite imagery with shaded relief and bathymetry; not real-time observations; no hydrological geometry generated from this raster."
+}

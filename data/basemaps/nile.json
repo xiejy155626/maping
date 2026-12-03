@@ -1,0 +1,55 @@
+{
+  "source": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi",
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&SRS=EPSG%3A3857&BBOX=1133078.739718485%2C-2545250.4698398164%2C5731251.756499105%2C5220678.520997014&WIDTH=2200&HEIGHT=2000&FORMAT=image%2Fjpeg&STYLES=",
+  "params": {
+    "SERVICE": "WMS",
+    "REQUEST": "GetMap",
+    "VERSION": "1.1.1",
+    "LAYERS": "BlueMarble_ShadedRelief_Bathymetry",
+    "SRS": "EPSG:3857",
+    "BBOX": "1133078.739718485,-2545250.4698398164,5731251.756499105,5220678.520997014",
+    "WIDTH": 2200,
+    "HEIGHT": 2000,
+    "FORMAT": "image/jpeg",
+    "STYLES": ""
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "image/jpeg",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Thu, 03 Dec 2026 05:35:24 GMT",
+    "X-XSS-Protection": "1; mode=block",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Server": "ServerTokens ProductOnly",
+    "Pragma": "no-cache",
+    "Expires": "Thu, 1 Jan 1970 00:00:00 GMT",
+    "Cache-Control": "max-age=0, no-store, no-cache, must-revalidate",
+    "Access-Control-Allow-Origin": "*",
+    "X-Request-Id": "-mggnLSGBNpteFjdxVRSSgbltWh2NWHR4ce4bjirmjEREcSBqfuvkQ==",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 5f76a377af8fb41688aa272ec65d30ba.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "LAX54-P11",
+    "X-Amz-Cf-Id": "-mggnLSGBNpteFjdxVRSSgbltWh2NWHR4ce4bjirmjEREcSBqfuvkQ=="
+  },
+  "fetched_at": "2026-12-03T05:35:23.227453+00:00",
+  "seconds": 3.571,
+  "bytes": 582002,
+  "sha256": "9fbd3ad21bc3e0d6108ec0c87d57a83b60069d515c9145a2f7f061d6f928909e",
+  "bounds": [
+    [
+      -22.2806195,
+      10.1786195
+    ],
+    [
+      42.3972895,
+      51.484710500000006
+    ]
+  ],
+  "file": "data/basemaps/nile.jpg",
+  "crs": "EPSG:3857",
+  "attribution": "Imagery provided by NASA Global Imagery Browse Services (GIBS), NASA/GSFC/EOSDIS",
+  "description": "Blue Marble composite imagery with shaded relief and bathymetry; not real-time observations; no hydrological geometry generated from this raster."
+}

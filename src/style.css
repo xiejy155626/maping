@@ -11,3 +11,5 @@
 @media(min-width:769px){body{overflow:hidden}.workspace{min-height:0}.map-wrap{min-height:200px}}
 
 @media(max-width:768px){.animation-actions{display:flex;justify-content:flex-end;flex-basis:100%}.animation-actions button{min-height:44px;font-size:12px;padding:8px 14px}.animationbar{min-height:138px}.site{min-height:76px}}
+
+.basemaps{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.basemaps h2{font-size:13px;margin:0 4px 12px}.basemaps>div{display:flex;gap:4px}.basemaps button{font-size:11px;flex:1;padding:8px 4px;min-height:44px}.basemaps button[aria-pressed=true]{background:#126a7e;color:white;border-color:#126a7e}.basemaps p{font-size:10px;margin-top:10px}.imagery .map-tag,.imagery .north{color:#fff;text-shadow:0 1px 4px #0c2527,0 0 12px #0c2527}.imagery .map-tag span{color:#ecf6f1}.basemap-status{position:absolute;z-index:600;left:12px;right:55px;top:75px;background:#fff9e8ed;color:#71532d;border:1px solid #d8cba9;border-radius:4px;padding:8px 12px;font-size:11px;line-height:1.6}.map .leaflet-tile-container{filter:saturate(.85)}
