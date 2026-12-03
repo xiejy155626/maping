@@ -72,8 +72,9 @@ python scripts/fetch_context.py
 python scripts/prepare_data.py
 python scripts/prepare_water_catalog.py
 python scripts/prepare_admin.py
-python scripts/prepare_client.py
+python scripts/prepare_places.py
 python scripts/fetch_basemaps.py
+python scripts/prepare_client.py
 ```
 
 网络环境需要直连时，获取脚本可用 `--direct`；它只忽略本机代理环境变量，不是跨域代理。重新运行读取已成功且参数一致的缓存；参数改变时旧响应进入 rejected。失败存 .error.json，需要人工检查后再次运行，不会自动密集重试。
@@ -130,3 +131,7 @@ Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data
 运行 python scripts/prepare_client.py 生成轻量名称索引、368 个行政显示分块、全球粗览与可校验 gzip。浏览器用 DecompressionStream 解码，旧浏览器/编码文件失败则回退普通 JSON；缓存 URL 包含内容哈希，避免更新后误读旧数据。行政模式按视野加载 10° 分块，缩小时加载 18 km 简化粗览；仅改变显示，原始统计、分析与导出几何不变。已创建的图层和影像备用层在切换中复用，避免重建全球图层。
 
 实测资源：搜索传输 1,843,030 → 298,384 字节；行政全球初次矢量 11,397,855 → 525,699 字节（另约 3 KB 分块索引），局部视野只请求相应分块。本机 50 次同排名查询从约 1,441 ms 降至 35 ms；约 41 倍是搜索计算加速，不是公网打开速度承诺。首次在线 Esri 服务仍受网络影响，本地 NASA 背景可用。详情见 docs/PERFORMANCE.md。
+
+## 地名参照图
+
+中国省界资料未接入时，可选择“地名参照”：真实影像上显示主要城市与经纬网，右侧给出水体坐标范围及附近已收录城市，点击城市可定位。城市仅作地理参照，不代表河湖属于其行政辖区；距离起点是资料定位点，非整条河线或湖岸。7,342 个真实城市点压缩约 216 KB，本地缓存，不需在线地理编码或密钥。原始来源、距离算法和验证见 docs/PLACE-REFERENCE.md。境外省州界模式仍保留，A/B 集水区分析不变。

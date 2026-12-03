@@ -1,0 +1,11 @@
+{
+  "source": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip",
+  "input_sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b",
+  "crs_wkt": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.017453292519943295]]",
+  "encoding": "UTF-8",
+  "count": 7342,
+  "bytes": 892266,
+  "transfer_bytes": 216006,
+  "method": "Use source name_zh then name_en/name; actual point geometry. Omit country, capital and administrative ownership fields. No generated place names or invented populations.",
+  "processed_at": "2026-12-03T12:53:48.719639+00:00"
+}

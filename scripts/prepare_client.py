@@ -45,6 +45,7 @@ for y in range(-6,9):
 save(OUT/'tiles.json',dict(tile_degrees=10,overview='data/admin1/view/overview.json',tiles=tiles,method='Display-only 10 degree clips from existing simplified ADM1; overview simplified 18 km; no changes to raw analytical geometry.'))
 paths=[DATA/'water/search.json',DATA/'admin1/index.json',DATA/'manifest.json',DATA/'land.geojson',DATA/'basemaps/manifest.json',*OUT.glob('*.json'),*(DATA/'comparisons').glob('*.json')]
 paths += [p for p in (DATA/'water').glob('*.json') if p.name not in ['index.json','search.json'] and p.stat().st_size>32768]
+if (DATA/'places/cities.json').exists():paths.append(DATA/'places/cities.json')
 paths += [DATA/(p['id']+'.json') for p in json.loads((DATA/'manifest.json').read_text(encoding='utf8'))]
 compressed={};original_bytes=compressed_bytes=0
 for p in paths:
@@ -56,3 +57,5 @@ for p in paths:
 save(ROOT/'src/compressedData.json',compressed)
 report=dict(search_before_bytes=(DATA/'water/index.json').stat().st_size,search_now_bytes=(DATA/'water/search.json').stat().st_size,search_transfer_bytes=(DATA/'water/search.json.gz').stat().st_size,admin_previous_initial_bytes=(DATA/'admin1/regions.geojson').stat().st_size+(DATA/'admin1/internal.geojson').stat().st_size,admin_overview_transfer_bytes=(OUT/'overview.json.gz').stat().st_size,admin_tile_index_transfer_bytes=(OUT/'tiles.json.gz').stat().st_size,tiles=len(tiles),compressed_resources=len(compressed),original_bytes=original_bytes,compressed_bytes=compressed_bytes,method='gzip level9 deterministic mtime0; cache URLs keyed by original content SHA256; decoded by native DecompressionStream with plain JSON fallback')
 save(ROOT/'data/client-performance.json',report);print(json.dumps(report),flush=True)
+
+coverage=json.loads((DATA/'admin1/index.json').read_text(encoding='utf8'));save(ROOT/'src/adminCoverage.json',sorted(k for k,v in coverage['items'].items() if v['excluded_china']))

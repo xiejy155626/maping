@@ -45,3 +45,7 @@ Natural Earth 1:10m physical vectors，公共领域：ne_10m_lakes.zip 与 ne_10
 ## 一级行政区地图与名单
 
 Natural Earth ADM1 States/Provinces 1:10m v5.1.1，公共领域；官方来源 https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip 。原 ZIP、状态、请求 URL、获取日期、响应头和 SHA256 保留在 data/admin1/。显示仅保留同一国家内的省州共享边界，不绘制行政面外部国界线。中国及港澳台相关要素不使用该国外产品，等待权威资料。汉江省级参考名单依据潜江市政府公开的规划水资源论证报告（链接见 docs/ADMIN-REGIONS.md），不复制报告全文，不冒充出口的几何计算。
+
+## 城市位置参照
+
+Natural Earth Populated Places 1:10m，公共领域。官方来源 https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip ，说明 https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/ 。data/places/ 保留获取与处理记录，原始 .prj 为 WGS84。中文地名直接采用源字段，应用不呈现国家归属/首都/行政辖区字段；未使用用户来源不明的旧省界资料替代公开行政图。
