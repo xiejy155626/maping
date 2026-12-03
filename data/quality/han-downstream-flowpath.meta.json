@@ -1,0 +1,13 @@
+{
+  "source": "https://mghydro.com/app/flowpath_api",
+  "params": {
+    "lat": 32.025,
+    "lng": 112.145,
+    "precision": "low"
+  },
+  "fetched_at_from_file_mtime": "2026-12-03T03:19:24.383005+00:00",
+  "status": 200,
+  "bytes": 38965,
+  "sha256": "7900501e92b32b90fff92d6e7867bcebc7104135ea20e7f1cce40ec537c836ef",
+  "note": "Used nearest existing downstream river vertex near Wuhan to correct an off-channel candidate; elapsed time and headers were not recorded for this auxiliary probe."
+}

@@ -9,3 +9,5 @@
 
 
 @media(min-width:769px){body{overflow:hidden}.workspace{min-height:0}.map-wrap{min-height:200px}}
+
+@media(max-width:768px){.animation-actions{display:flex;justify-content:flex-end;flex-basis:100%}.animation-actions button{min-height:44px;font-size:12px;padding:8px 14px}.animationbar{min-height:138px}.site{min-height:76px}}

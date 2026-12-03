@@ -1,0 +1,29 @@
+# 数据来源与许可说明
+
+源代码的 MIT License 不覆盖以下第三方数据。以下是来源说明，不替代原发布者许可文本。
+
+## Global Watersheds 与水文基础数据
+
+- 直接服务：https://mghydro.com/watersheds/ ，官方 API：https://mghydro.com/watersheds/help.html 。
+- 引用：Heberger, Matthew. 2022. Global Watersheds (web application).
+- 查询接口：`https://mghydro.com/app/watershed_api`、`https://mghydro.com/app/upstream_rivers_api`；另用一次 flowpath_api 核查汉江下游路径。
+- 响应头要求注明 Global Watersheds / https://mghydro.com；原始响应头与请求、SHA256 均在 data/raw/*.meta.json。
+- API 在本项目获取时未提供独立数据版本号。页面所标 2026-12-03 是获取日期，不是观测年份。
+- API 帮助页无准确性保证，使用者必须复核。服务响应头所指 `https://mghydro.com/watershed/terms.html` 在本次核验中不可访问；因此不宣称 API 输出获得了 MIT 或无条件商业再分发许可。
+- MERIT Hydro 官方资料与许可：https://global-hydrodynamics.github.io/MERIT_Hydro/ 。基础产品 v1.0.1（2019），约 90 m 栅格；官方为 CC BY-NC 4.0 / ODbL 1.0 双许可。本课程为非商业教育应用；保留来源及原许可约束，不镜像整套原始栅格。
+- MERIT-Basins：https://www.reachhydro.org/home/params/merit-basins 。其公开页面列有 CC BY-NC-SA 4.0 及按贡献方不同的其他许可入口。本项目只保留八个查询结果与其处理产物，不把网站通用页脚自动解释为每个 API 输出的完整许可。
+- 科学引用：Yamazaki et al. (2019), *MERIT Hydro: A high-resolution global hydrography map based on latest topography datasets*, https://doi.org/10.1029/2019WR024873 。Lin et al. (2019), *Global reconstruction of naturalized river flows at 2.94 million reaches*, https://doi.org/10.1029/2019WR025287 。
+- 本地处理：投影、集合计算、显示简化、坐标与河网距离检查均记录于 scripts/prepare_data.py 和 data/validation.json。派生数据保留基础数据的适用许可，不做更宽泛的二次授权。商用或大规模再分发前需自行向发布者确认。
+
+## 自然海陆轮廓与内部行政线
+
+Natural Earth：https://www.naturalearthdata.com/about/terms-of-use/ ，公共领域。
+
+- 全球海陆：`https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip`，自然轮廓，无政治国家多边形。
+- 内部行政线：`https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces_lines.zip`，仅筛选 USA、DEU、BRA、AUS、EGY；不加载中国边界。解析时跳过 NULL shape。
+- 下载压缩包与处理元数据在 data/context/。首次尝试的 50m 数据实际不含德国、埃及，已改为 10m 并验证五国均有要素；旧压缩包保留为处理历史，应用不使用。
+- 图例中的行政线是内部一级行政管理背景，不是国界，非权威划界资料。
+
+## 开源依赖
+
+React、Vite、TypeScript、Turf 等依赖使用各自许可证；Leaflet 为 BSD-2-Clause。精确版本锁定于 package-lock.json。通过 npm 安装时保留各包 LICENSE。
