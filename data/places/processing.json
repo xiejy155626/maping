@@ -4,8 +4,8 @@
   "crs_wkt": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.017453292519943295]]",
   "encoding": "UTF-8",
   "count": 7342,
-  "bytes": 892266,
-  "transfer_bytes": 216006,
-  "method": "Use source name_zh then name_en/name; actual point geometry. Omit country, capital and administrative ownership fields. No generated place names or invented populations.",
-  "processed_at": "2026-12-03T12:53:48.719639+00:00"
+  "bytes": 1057340,
+  "transfer_bytes": 221732,
+  "method": "Use source name_zh then name_en/name and actual point geometry. Preserve source FEATURECLA as display-only capital_level for Admin-0/Admin-1 capital styling; omit country ownership and population fields. No generated place names or invented capitals.",
+  "processed_at": "2026-12-03T17:11:24.854884+00:00"
 }

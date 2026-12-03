@@ -1,5 +1,5 @@
 import type {FC} from './data';
-export interface Place{id:string;name:string;original:string;coordinates:[number,number];rank:number;min_zoom:number}
+export interface Place{id:string;name:string;original:string;coordinates:[number,number];rank:number;min_zoom:number;capital_level?:'country'|'admin1'|'admin1-region'|null}
 export interface PlaceData{items:Place[];source:string;source_url:string;fetched_at:string;crs:string}
 export function distanceKm(a:[number,number],b:[number,number]){const r=Math.PI/180,lat1=a[1]*r,lat2=b[1]*r,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r;const h=Math.sin(dl/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dn/2)**2;return 6371.0088*2*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));}
 export function direction(a:[number,number],b:[number,number]){const r=Math.PI/180,dl=(b[0]-a[0])*r,lat1=a[1]*r,lat2=b[1]*r;const angle=(Math.atan2(Math.sin(dl)*Math.cos(lat2),Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dl))*180/Math.PI+360)%360;return ['北','东北','东','东南','南','西南','西','西北'][Math.round(angle/45)%8];}

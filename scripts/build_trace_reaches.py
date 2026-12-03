@@ -21,6 +21,15 @@ GROUPS = {
     ]
 }
 
+NETWORKS = {
+    "river-Q5413": {
+        "raw": ROOT / "data" / "raw" / "yangtze-wuhan-upstream_rivers.geojson",
+        "meta": ROOT / "data" / "raw" / "yangtze-wuhan-upstream_rivers.meta.json",
+        "file": f"data/water/river-Q5413.network.json",
+        "cached_name": WATER / "river-Q5413.network.json",
+    }
+}
+
 
 def load_detail(item_id: str) -> dict:
     return json.loads((WATER / f"{item_id}.json").read_text(encoding="utf-8"))
@@ -83,6 +92,27 @@ def main() -> None:
         target_item.update(metadata)
         detail = load_detail(target_id)
         detail["item"].update(metadata)
+
+        network = NETWORKS.get(target_id)
+        if network:
+            response = json.loads(network["raw"].read_text(encoding="utf-8"))
+            source_meta = json.loads(network["meta"].read_text(encoding="utf-8"))
+            network["cached_name"].write_text(
+                json.dumps(response, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            network_metadata = {
+                "network_file": network["file"],
+                "network_source": source_meta["source"],
+                "network_source_url": source_meta["url"],
+                "network_params": source_meta["params"],
+                "network_fetched_at": source_meta["fetched_at"],
+                "network_feature_count": len(response["features"]),
+                "network_note": "Cached upstream river network at the verified Wuhan outlet. Roles show tributary context; flow direction is not inferred from feature order.",
+            }
+            target_item.update(network_metadata)
+            detail["item"].update(network_metadata)
+
         (WATER / f"{target_id}.json").write_text(
             json.dumps(detail, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",

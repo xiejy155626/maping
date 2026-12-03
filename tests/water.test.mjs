@@ -20,4 +20,15 @@ test('three sourced lake inflow examples retain real geometries and distinguish 
  for(const item of cases){const d=read('public/'+item.file);assert(d.geometry.features.length>0&&d.inflows.features.length>0);assert.equal(d.inflows.features.length,d.inflow_evidence.length);const spherical=area(d.geometry)/1e6;assert(Math.abs(spherical-item.area_km2)/item.area_km2<.01);assert(item.area_km2>100);for(const f of d.inflows.features){assert.equal(f.properties.role,'documented_inflow');assert(f.properties.evidence_url.startsWith('https://'));assert(!f.properties.source.includes('source=Lake Centerline'));}}
  const geneva=read('public/'+cases.find(i=>i.id==='lake-Q6403').file);assert(bbox(geneva.inflows)[0]>6.7,'Geneva inflow must be eastern upper Rhone, not western outflow');
 });
+test('Yangtze trace uses the verified cached tributary network and ordered reveal grades',()=>{
+ const river=read('public/data/water/river-Q5413.json');
+ assert.equal(river.item.network_feature_count,2560);
+ assert(river.item.network_source_url.startsWith('https://mghydro.com/app/upstream_rivers_api?'));
+ const net=read('public/'+river.item.network_file);
+ assert.equal(net.type,'FeatureCollection');assert.equal(net.features.length,2560);
+ const grades=net.features.map(f=>Number(f.properties?.sorder));
+ assert(grades.every(n=>Number.isInteger(n)&&n>=1));
+ assert.equal(Math.max(...grades),8);
+ assert(net.features.every(f=>['LineString','MultiLineString'].includes(f.geometry?.type)));
+});
 test('unknown names produce no invented local water body',()=>{assert.equal(searchWater(catalog.items,'不存在的水体xyz739184').length,0);});
