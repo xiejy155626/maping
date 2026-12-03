@@ -36,7 +36,7 @@ npm run preview
 - 左侧选择位置，地图自动定位；“重置世界”返回全球，“定位流域”恢复结果范围。
 - “溯水而上”按 Strahler 级别从高到低分阶段揭示完整河段；支持暂停、跳过、重播，切点取消旧动画。不是经核实的拓扑逆流追踪，也不表示流速。
 - A/B 模式选择两个预设，显示 A 独有、B 独有、交集。异洲比较通常交集为 0；同点比较独有范围为 0。
-- 控制集水区、河网、内部行政线开关。行政线仅覆盖美国、德国、巴西、埃及、澳大利亚。中国行政区等待权威边界资料，不采用海外中国政治边界。
+- 可切换“卫星地图 / 行政区地图”，另保留地形和 NASA 备用。行政图显示国外省、州等一级行政区与名称；右侧按命名河线、湖面或上游集水区列出实际相交名单，支持点击定位。中国省界等待权威资料；汉江先显示官方资料中的干流与全流域参考名单。详见 docs/ADMIN-REGIONS.md。
 - GeoJSON 导出原始分析几何、完整河网、出口、比较结果和方法元数据。PNG 在当前地图范围绘制已成功加载且满足 CORS 的真实在线瓦片、本地 NASA 影像、核心矢量、比例尺、图例、来源和署名；不可用瓦片不会污染整张 Canvas。
 - 手机控制区位于地图下方，结果为底部抽屉。Tab、Enter、Space 操作主要控件，地图可用方向键和 +/-。尊重 prefers-reduced-motion。
 - 默认只读取本地静态数据。打开“全球自由选点”并验证浏览器接口后才允许点击—确认查询；在线结果明确标为未经人工核验，暂不参与采用 EPSG:6933 的本地比较。
@@ -60,6 +60,9 @@ scripts/fetch_basemaps.py      NASA GIBS 十二张真实影像顺序缓存与溯
 data/basemaps/                NASA WMS 请求、边界、时间、响应头及 SHA256
 public/data/basemaps/         本地真实 NASA JPEG 与地理范围清单
 scripts/prepare_data.py        原始几何分析、显示简化、比较预计算与质检
+scripts/prepare_admin.py       国外 ADM1 原始相交、显示副本与省州名单
+data/admin1/                 一级行政区原始 ZIP、获取与处理记录
+public/data/admin1/          名单索引、分区和内部边界显示资源
 ```
 
 ```sh
@@ -68,6 +71,7 @@ python scripts/fetch_data.py
 python scripts/fetch_context.py
 python scripts/prepare_data.py
 python scripts/prepare_water_catalog.py
+python scripts/prepare_admin.py
 python scripts/fetch_basemaps.py
 ```
 
@@ -113,3 +117,7 @@ Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data
 左侧输入名称并按 Enter 或选择结果。已核验预设出口优先显示；其他河流仅显示命名河线，不自动当成上游河网。湖泊支持图层开关、定位、GeoJSON 与 PNG 导出。目录未覆盖全部小河小湖；可手动联网查找更多名称，但结果只供定位，当前网络对 Photon 返回 403，失败时保留本地目录。不会绕过跨域限制。
 
 原始 Natural Earth 压缩包与处理记录在 data/water-catalog/；静态目录和逐条几何在 public/data/water/。运行 prepare_water_catalog.py 可重建，湖泊面积用原始概化多边形经 EPSG:6933 计算。
+
+## 省级行政区域
+
+行政区模式使用真实 Natural Earth 一级行政多边形，不按定位点猜测河流或湖泊经过的地区。湖面相交与集水区覆盖分别标注。结果不是沿水流先后顺序，也不是法定权属认定；概化误差和最小相交阈值可能遗漏小范围。行政图静态打包，可离线使用。中国省界未接入，用户已选择先完成可用部分；不能把缺失省界的空记录写成“不涉及任何省份”。

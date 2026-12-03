@@ -41,3 +41,7 @@ React、Vite、TypeScript、Turf 等依赖使用各自许可证；Leaflet 为 BS
 Natural Earth 1:10m physical vectors，公共领域：ne_10m_lakes.zip 与 ne_10m_rivers_lake_centerlines.zip，来源 https://www.naturalearthdata.com/ 。原始文件及 SHA256、处理日期、筛选规则见 data/water-catalog/。不使用该数据的政治边界。过滤 canal 和 lake centerline，命名河流不等同完整上游河网。
 
 入湖关系分别由 UNEP-WCMC 贝加尔湖资料、FAO 维多利亚湖资料、Water Resources Research 日内瓦湖论文支持，逐条链接与间距记录在 docs/WATER-SEARCH.md 及导出元数据。只保存引用和方法，不复制文章全文。Photon / OpenStreetMap 名称定位的在线结果遵守 OSM 来源署名与 ODbL；不是本地已核验分析几何。
+
+## 一级行政区地图与名单
+
+Natural Earth ADM1 States/Provinces 1:10m v5.1.1，公共领域；官方来源 https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip 。原 ZIP、状态、请求 URL、获取日期、响应头和 SHA256 保留在 data/admin1/。显示仅保留同一国家内的省州共享边界，不绘制行政面外部国界线。中国及港澳台相关要素不使用该国外产品，等待权威资料。汉江省级参考名单依据潜江市政府公开的规划水资源论证报告（链接见 docs/ADMIN-REGIONS.md），不复制报告全文，不冒充出口的几何计算。
