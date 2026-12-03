@@ -12,7 +12,7 @@
 
 一个河流位置的来水来自哪里？上游集水区如何跨越行政管理边界？沿干流下移，两点的集水区怎样嵌套？作品使用真实 Global Watersheds API 数据，连接全球六大洲的八个河流位置。两组上下游案例分别是汉江襄阳—武汉、莱茵河科布伦茨—波恩；其余为密西西比河、亚马孙河、尼罗河、墨累河。
 
-这是河流出口的上游汇水范围，不是湖泊水源溯源、真实水面面积、实测流量或污染输移模型。普通湖泊/陆地点在线查询的结果不能直接解释为整座湖泊的水源。
+河流预设展示出口的上游汇水范围。新增名称搜索包含 1,060 条命名河流、729 个湖泊条目，支持中英文和部分异体字；湖泊显示真实公开数据的概化边界与计算湖面面积，日内瓦湖、贝加尔湖、维多利亚湖另有来源支持的入湖河流案例。湖面面积不是集水区面积，当前不计算整湖集水区、实测流量或水源贡献率。详见 docs/WATER-SEARCH.md。
 
 ## 本地运行
 
@@ -56,7 +56,7 @@ public/data/analysis/          GeoJSON 导出用原始分析数据
 public/data/comparisons/       36 组交集/差集（含同点），原始几何计算
 scripts/fetch_data.py          顺序获取，成功缓存，间隔 3 秒，无自动重试
 scripts/fetch_context.py       海陆与内部行政线获取与筛选
-scripts/fetch_basemaps.py      NASA GIBS 九张真实影像顺序缓存与溯源
+scripts/fetch_basemaps.py      NASA GIBS 十二张真实影像顺序缓存与溯源
 data/basemaps/                NASA WMS 请求、边界、时间、响应头及 SHA256
 public/data/basemaps/         本地真实 NASA JPEG 与地理范围清单
 scripts/prepare_data.py        原始几何分析、显示简化、比较预计算与质检
@@ -67,6 +67,7 @@ python -m pip install -r requirements.txt
 python scripts/fetch_data.py
 python scripts/fetch_context.py
 python scripts/prepare_data.py
+python scripts/prepare_water_catalog.py
 python scripts/fetch_basemaps.py
 ```
 
@@ -82,7 +83,7 @@ API 的 outlet_lat/outlet_lng 可能回显点击位置，而不是独立吸附�
 
 ## 世界版图表达
 
-全球默认调用 Esri World Imagery 真实卫星瓦片，可切换 Esri World Shaded Relief 真实地形晕渲；全球和八个预设区域另打包 NASA GIBS Blue Marble 真实复合影像，在线失败时仍有真实背景。NASA 复合影像不是实时观测，放大细节仍受产品分辨率限制。不绘制政治国界或中国全国行政专题图。选定非中国区域显示内部行政线，不能用于权威划界。自然轮廓中的小岛受 1:110m 比例尺概化影响。若课程仍要求全球自然地图提供权威世界标准地图背景，需要接入自然资源部标准地图/有合规审图号的底图，并由作者核查；本仓库不会把这项审查伪报为通过。详见 docs/CHECKLIST.md。
+全球默认调用 Esri World Imagery 真实卫星瓦片，可切换 Esri World Shaded Relief 真实地形晕渲；全球、八个预设区域与三个湖泊案例另打包 NASA GIBS Blue Marble 真实复合影像，在线失败时仍有真实背景。NASA 复合影像不是实时观测，放大细节仍受产品分辨率限制。不绘制政治国界或中国全国行政专题图。选定非中国区域显示内部行政线，不能用于权威划界。自然轮廓中的小岛受 1:110m 比例尺概化影响。若课程仍要求全球自然地图提供权威世界标准地图背景，需要接入自然资源部标准地图/有合规审图号的底图，并由作者核查；本仓库不会把这项审查伪报为通过。详见 docs/CHECKLIST.md。
 
 ## GitHub Pages
 
@@ -106,3 +107,9 @@ Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data
 ## 真实底图修订
 
 用户指出粗海陆轮廓像自绘示意图后，底图已改为真实遥感和地形服务。Esri 为在线第三方服务，未打包或批量缓存 Esri 瓦片；NASA GIBS 通过标准 WMS EPSG:3857 获取有限区域的复合影像，原响应存 JPEG，位置由真实请求 BBOX 决定，不使用生成式图像或手绘地形。
+
+## 河流与湖泊搜索
+
+左侧输入名称并按 Enter 或选择结果。已核验预设出口优先显示；其他河流仅显示命名河线，不自动当成上游河网。湖泊支持图层开关、定位、GeoJSON 与 PNG 导出。目录未覆盖全部小河小湖；可手动联网查找更多名称，但结果只供定位，当前网络对 Photon 返回 403，失败时保留本地目录。不会绕过跨域限制。
+
+原始 Natural Earth 压缩包与处理记录在 data/water-catalog/；静态目录和逐条几何在 public/data/water/。运行 prepare_water_catalog.py 可重建，湖泊面积用原始概化多边形经 EPSG:6933 计算。

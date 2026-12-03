@@ -20,11 +20,11 @@
 
 - 数据来源与年份：Global Watersheds / MERIT-Hydro、MERIT-Basins，获取于 2026-12-03，获取时间不是观测年份。背景为 Esri 真实卫星/地形、NASA GIBS Blue Marble 复合影像，以及五个非中国国家的 Natural Earth 内部行政线。参数、原始响应及处理记录均在 data/。
 - 核心技术栈：React + TypeScript + Vite + Leaflet；Python / Shapely / pyproj 预处理；EPSG:6933 等积面积与 GEOS 集合运算。
-- 范围边界：当前是河流出口教学探索，不是任意湖泊水源分析。全球仅画自然轮廓、不画政治国界；中国行政线待权威资料补充。
+- 范围边界：支持 1,060 条命名河流、729 个湖泊的本地搜索，三个湖泊有入湖河流来源案例；不计算整湖集水区。全球仅画自然轮廓、不画政治国界；中国行政线待权威资料补充。
 
 ## 3. 作品核心截图
 
-请将仓库 docs/screenshots/ 中的 world.jpg、han-comparison.jpg、mobile.jpg 三张实际截图拖入 Issue 正文。为避免误称已上传附件，此处不伪造 GitHub user-attachments 链接。
+请将仓库 docs/screenshots/ 中的 real-basemap.jpg、han-comparison.jpg、lake-search.jpg 三张实际截图拖入 Issue 正文。为避免误称已上传附件，此处不伪造 GitHub user-attachments 链接。
 
 ## 4. Vibe Mapping 实践日志
 

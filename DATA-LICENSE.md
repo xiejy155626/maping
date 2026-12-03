@@ -33,5 +33,11 @@ React、Vite、TypeScript、Turf 等依赖使用各自许可证；Leaflet 为 BS
 - Esri World Imagery：https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer 。服务版权字段为 Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community。按在线瓦片服务显示并署名，未把 Esri 瓦片打包或批量镜像。
 - Esri World Shaded Relief：https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer ，服务返回 Copyright:(c) 2014 Esri。仅为背景，不参与面积分析。
 - 本地真实背景：NASA GIBS 的 BlueMarble_ShadedRelief_Bathymetry 复合影像，通过 https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi 的标准 WMS GetMap 获取。官方访问文档：https://nasa-gibs.github.io/gibs-api-docs/gis-usage/ 。感谢 NASA Global Imagery Browse Services (GIBS), NASA/GSFC/EOSDIS。影像非实时观测；无 NASA 商标/背书声明，源数据权利按原提供者政策。
-- 仅缓存全球概览与八个预设流域的九张有限 WMS 地图，逐个请求、成功缓存。原始 JPEG 不作艺术修改。data/basemaps/*.json 保存精确 URL、图层、EPSG:3857 BBOX、像素尺寸、获取时间、状态码、SHA256、字节与响应头。Leaflet 使用对应真实地理范围，不凭目测拉伸或假定位。
+- 仅缓存全球概览、八个预设流域与三个湖泊案例的十二张有限 WMS 地图，逐个请求、成功缓存。原始 JPEG 不作艺术修改。data/basemaps/*.json 保存精确 URL、图层、EPSG:3857 BBOX、像素尺寸、获取时间、状态码、SHA256、字节与响应头。Leaflet 使用对应真实地理范围，不凭目测拉伸或假定位。
 - PNG 导出包含已实际加载的 NASA 影像和可用 Esri 瓦片，保留署名。底图分辨率与显示简化都不能冒充独立的高精度定位证据。
+
+## 命名河流、湖泊与入湖案例
+
+Natural Earth 1:10m physical vectors，公共领域：ne_10m_lakes.zip 与 ne_10m_rivers_lake_centerlines.zip，来源 https://www.naturalearthdata.com/ 。原始文件及 SHA256、处理日期、筛选规则见 data/water-catalog/。不使用该数据的政治边界。过滤 canal 和 lake centerline，命名河流不等同完整上游河网。
+
+入湖关系分别由 UNEP-WCMC 贝加尔湖资料、FAO 维多利亚湖资料、Water Resources Research 日内瓦湖论文支持，逐条链接与间距记录在 docs/WATER-SEARCH.md 及导出元数据。只保存引用和方法，不复制文章全文。Photon / OpenStreetMap 名称定位的在线结果遵守 OSM 来源署名与 ODbL；不是本地已核验分析几何。

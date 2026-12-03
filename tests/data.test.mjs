@@ -43,11 +43,11 @@ test('animation reveals deterministic complete Strahler groups, including discon
  assert(half.features.length>0&&half.features.length<g.features.length);
  assert.deepEqual(half.features,g.features.filter(f=>ranks.has(f.properties.sorder)));
 });
-test('NASA fallback consists of nine authentic georeferenced cached JPEG responses',()=>{
- const images=read('public/data/basemaps/manifest.json');assert.equal(Object.keys(images).length,9);
+test('NASA fallback contains real georeferenced cached JPEG responses for river and lake cases',()=>{
+ const images=read('public/data/basemaps/manifest.json');assert(Object.keys(images).length>=9);
  for(const [id,p]of Object.entries(images)){
   assert.equal(new URL(p.source).hostname,'gibs.earthdata.nasa.gov');assert.equal(p.params.SRS,'EPSG:3857');assert.equal(p.status,200);
   const bytes=fs.readFileSync(new URL('../public/'+p.file,import.meta.url));assert.equal(bytes[0],255);assert.equal(bytes[1],216);assert.equal(createHash('sha256').update(bytes).digest('hex'),p.sha256);
-  if(id!=='world'){const point=manifest.find(x=>x.id===id);assert(point.lat>=p.bounds[0][0]&&point.lat<=p.bounds[1][0]&&point.lng>=p.bounds[0][1]&&point.lng<=p.bounds[1][1]);}
+  if(id!=='world'){const point=manifest.find(x=>x.id===id);const coords=point?[point.lng,point.lat]:read('public/data/water/index.json').items.find(x=>x.id===id).coordinates;assert(coords[1]>=p.bounds[0][0]&&coords[1]<=p.bounds[1][0]&&coords[0]>=p.bounds[0][1]&&coords[0]<=p.bounds[1][1]);}
  }
 });

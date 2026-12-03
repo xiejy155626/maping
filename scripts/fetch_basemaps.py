@@ -19,6 +19,12 @@ for p in points:
  bounds=shape(w['features'][0]['geometry']).bounds
  dx=(bounds[2]-bounds[0])*.65;dy=(bounds[3]-bounds[1])*.65
  cases.append((p['id'],[bounds[0]-dx,bounds[1]-dy,bounds[2]+dx,bounds[3]+dy]))
+water_index=ROOT/'public/data/water/index.json'
+if water_index.exists():
+ for item in json.loads(water_index.read_text(encoding='utf8'))['items']:
+  if item['kind']=='lake' and item['inflow_names']:
+   west,south,east,north=item['bounds'];dx=(east-west)*.65;dy=(north-south)*.65
+   cases.append((item['id'],[west-dx,south-dy,east+dx,north+dy]))
 manifest={}
 for id,(west,south,east,north) in cases:
  target=out/f'{id}.jpg';meta=raw/f'{id}.json'
