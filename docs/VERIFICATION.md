@@ -129,3 +129,4 @@ GATE: ERROR。静态扫描无法读取 React 挂载后的正文，检查器的�
 - 自动验证 28 项全部通过，检查六项名称与来源 ID 一一对应、标签点位于概览面内、显示面积与原始等积面积偏差小于 1%，并检查 gzip 内容哈希；TypeScript 与 Vite 生产构建通过。
 - 生产预览默认选中“世界流域图”，六个名称均实际出现。搜索并选择“长江”后河线仍叠加在世界流域概览上；切换“卫星·行政地名”时六个概览名称隐藏，切回后恢复。A/B 选择汉江武汉与襄阳后仍显示共同 104,200.8 km²、A 独有 50,638.2 km²、B 独有 0 km²。
 - 319 px 宽实际预览中 `documentElement.scrollWidth=304`、无横向溢出；加载、搜索和切图后采集到的 console error 为 0。
+- 功能提交 `f21ccb8fb9dc25a88501c77d72c3f93e08f8d36a` 已推送至 `main`，GitHub Actions Run 14（ID `47974176100`）为 completed / success。公网入口与页面脚本返回 HTTP 200；`data/basins/world.geojson` 返回 28,856 字节 UTF-8 数据，含 6 个 `source_id`，并可读取“汉江流域”名称。
