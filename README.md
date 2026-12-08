@@ -64,6 +64,8 @@ scripts/prepare_admin.py       国外 ADM1 原始相交、显示副本与省州�
 scripts/prepare_china_admin.py 中国 33 个省级教学边界处理与相交名单补充
 data/admin1/                 一级行政区原始 ZIP、获取与处理记录
 public/data/admin1/          名单索引、分区和内部边界显示资源
+scripts/prepare_world_basins.py 六个具名流域显示概览与来源记录
+public/data/basins/          世界流域概览 GeoJSON、gzip 与处理元数据
 ```
 
 ```sh
@@ -77,6 +79,7 @@ python scripts/prepare_admin.py
 python scripts/prepare_china_admin.py
 python scripts/prepare_places.py
 python scripts/fetch_basemaps.py
+python scripts/prepare_world_basins.py
 python scripts/prepare_client.py
 ```
 
@@ -92,7 +95,9 @@ API 的 outlet_lat/outlet_lng 可能回显点击位置，而不是独立吸附�
 
 ## 世界版图表达
 
-全球默认调用 Esri World Imagery 真实卫星瓦片，可切换 Esri World Shaded Relief 真实地形晕渲；全球、八个预设区域与三个湖泊案例另打包 NASA GIBS Blue Marble 真实复合影像，在线失败时仍有真实背景。NASA 复合影像不是实时观测，放大细节仍受产品分辨率限制。“卫星·行政地名”将 Natural Earth 一级行政线与用户提供的历史中国省级教学边界半透明叠加在卫星影像上，并显示真实首府点。该中国数据缺少可确认来源与坐标系说明，不绘制政治国界，不能用于标准地图合规或法定划界。自然轮廓中的小岛受 1:110m 比例尺概化影响。若课程要求权威世界标准地图背景，仍需接入有合规审图号的底图并核查。详见 docs/CHECKLIST.md。
+默认“世界流域图”不请求外部瓦片，使用 Natural Earth 海岸线和本地轻量流域概览。概览只绘制已有原始 API 缓存和出口核验的六个具名集水区：汉江、莱茵河、密西西比河、亚马孙河、尼罗河和墨累河；其余区域保持空白，不把课程样本冒充完整全球流域分类。概览在 EPSG:6933 按 12 km 做拓扑保持简化，面积、A/B 交集与差集仍使用未简化原始几何。
+
+第二种“卫星·行政地名”将 Natural Earth 一级行政线与用户提供的历史中国省级教学边界半透明叠加在 Esri 真实卫星影像上，并显示真实首府点；另有地形晕渲和 NASA GIBS Blue Marble 本地缓存模式。在线瓦片失败不影响世界流域、搜索河湖、核心集水区和 A/B 计算。NASA 复合影像不是实时观测。该中国数据缺少可确认来源与坐标系说明，不能用于标准地图合规或法定划界。若课程要求权威世界标准地图背景，仍需接入有合规审图号的底图并核查。详见 docs/CHECKLIST.md。
 
 ## GitHub Pages
 

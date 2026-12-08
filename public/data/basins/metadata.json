@@ -1,0 +1,105 @@
+{
+  "title": "已核验世界流域概览",
+  "generated_at": "2026-12-08T02:46:46.783496+00:00",
+  "coverage": "Only the six named catchments listed here; not global coverage.",
+  "source": "https://mghydro.com/watersheds/help.html",
+  "source_data": "Global Watersheds / MERIT-Hydro、MERIT-Basins cached API responses",
+  "crs": "WGS 84 (EPSG:4326)",
+  "display_method": "EPSG:4326 source geometry converted to EPSG:6933, simplified 12000 m with topology preserved, then converted back to EPSG:4326. Display only.",
+  "analysis_method": "Original unsimplified geometry is retained for area and A/B set operations.",
+  "features": [
+    {
+      "id": "han-wuhan",
+      "name": "汉江流域",
+      "source_file": "data/analysis/han-wuhan.json",
+      "source_sha256": "ea3c18a522b9d9960bf0a65b725c538ff92516db23a79935820710e90ab3691d",
+      "original_geometry_parts": 1,
+      "display_geometry_parts": 1,
+      "display_simplification_m": 12000,
+      "original_area_km2": 154839.1,
+      "display_area_km2": 154782.4,
+      "label_point": [
+        110.623433,
+        32.339281
+      ]
+    },
+    {
+      "id": "rhine-bonn",
+      "name": "莱茵河流域",
+      "source_file": "data/analysis/rhine-bonn.json",
+      "source_sha256": "9f1d0dbceac4ff33f3b768a44750b30b48d26c314dca1835fc5fc7cf1bcd968f",
+      "original_geometry_parts": 1,
+      "display_geometry_parts": 1,
+      "display_simplification_m": 12000,
+      "original_area_km2": 141082.9,
+      "display_area_km2": 141100.0,
+      "label_point": [
+        7.817042,
+        48.679925
+      ]
+    },
+    {
+      "id": "mississippi",
+      "name": "密西西比河流域",
+      "source_file": "data/analysis/mississippi.json",
+      "source_sha256": "94ef99c3783ecae58f121dadeb7f191b5b31c38162036367fd29dae8bc925309",
+      "original_geometry_parts": 1,
+      "display_geometry_parts": 1,
+      "display_simplification_m": 12000,
+      "original_area_km2": 2907714.3,
+      "display_area_km2": 2910140.9,
+      "label_point": [
+        -95.090527,
+        40.433312
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "亚马孙河流域",
+      "source_file": "data/analysis/amazon.json",
+      "source_sha256": "b90c7d5863dac5aa79263dbacf068cd65bf89d9904de36245721e2264fd188b2",
+      "original_geometry_parts": 1,
+      "display_geometry_parts": 1,
+      "display_simplification_m": 12000,
+      "original_area_km2": 4672233.3,
+      "display_area_km2": 4671017.4,
+      "label_point": [
+        -68.482737,
+        -7.258284
+      ]
+    },
+    {
+      "id": "nile",
+      "name": "尼罗河流域",
+      "source_file": "data/analysis/nile.json",
+      "source_sha256": "66328a0202fc168e47409fc400c965dd6684034de10017175bd24a17ee69c000",
+      "original_geometry_parts": 1,
+      "display_geometry_parts": 1,
+      "display_simplification_m": 12000,
+      "original_area_km2": 2953349.1,
+      "display_area_km2": 2955211.3,
+      "label_point": [
+        31.872495,
+        9.832371
+      ]
+    },
+    {
+      "id": "murray",
+      "name": "墨累河流域",
+      "source_file": "data/analysis/murray.json",
+      "source_sha256": "7c5d78eebdb4d8b0dcc97aab080924283769cf551c107a431b51452b8da867ad",
+      "original_geometry_parts": 1,
+      "display_geometry_parts": 1,
+      "display_simplification_m": 12000,
+      "original_area_km2": 75495.7,
+      "display_area_km2": 75667.3,
+      "label_point": [
+        145.756949,
+        -36.626312
+      ]
+    }
+  ],
+  "output": "data/basins/world.geojson",
+  "output_sha256": "295ac54699ce16d9eb90026c1ce3ff9b9cb1c1ec08ae3529ad02e3cfc17d598a",
+  "output_bytes": 28856
+}

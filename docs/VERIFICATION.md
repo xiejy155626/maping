@@ -119,3 +119,13 @@ GATE: ERROR。静态扫描无法读取 React 挂载后的正文，检查器的�
 演示截图：`docs/screenshots/a-b-comparison-2026-12-04.png` 展示 A/B 直接比较与共同/独有面积；`docs/screenshots/yangtze-branches-2026-12-04.png` 展示长江回溯 30% 时的阶段状态与支流网络说明。
 
 本轮功能提交 `b3433d44dfc42a449c246aa8f0b1c789a7d575bb` 的 GitHub Actions Run 11（ID 47162569121）为 completed / success，build 与 deploy 两个 job 均成功。公网入口 `https://xiejy155626.github.io/maping/` 返回 HTTP 200，页面引用新构建 `assets/index-CRpKxRLF.js`；`data/water/river-Q5413.network.json.gz` 与 `data/admin1/china/provinces.geojson.gz` 也分别返回 HTTP 200。该检查确认仓库子路径、压缩资源和新界面均可由 GitHub Pages 提供。
+
+## 世界流域图底图修订（2026-12-08）
+
+- 默认底图由卫星影像改为本地“世界流域图”，不请求 Esri 瓦片；海岸线和六个具名流域在外部影像不可用时仍可显示。
+- 概览只使用仓库中已有原始 API 响应的六个大范围案例：汉江（武汉出口）、莱茵河（波恩出口）、密西西比河、亚马孙河、尼罗河和墨累河。没有可靠来源的区域不命名、不补画。
+- `scripts/prepare_world_basins.py` 从原始分析几何生成约 29 KB GeoJSON；在 EPSG:6933 中按 12 km 拓扑保持简化，并保存来源文件 SHA256、出口、面积、获取日期和标签点。简化仅用于显示，不改原始分析或导出几何。
+- “卫星·行政地名”继续作为第二种底图；地形与 NASA 本地缓存仍可切换。世界流域模式隐藏在线影像切片，PNG 导出绘制当前流域概览和可用名称。
+- 自动验证 28 项全部通过，检查六项名称与来源 ID 一一对应、标签点位于概览面内、显示面积与原始等积面积偏差小于 1%，并检查 gzip 内容哈希；TypeScript 与 Vite 生产构建通过。
+- 生产预览默认选中“世界流域图”，六个名称均实际出现。搜索并选择“长江”后河线仍叠加在世界流域概览上；切换“卫星·行政地名”时六个概览名称隐藏，切回后恢复。A/B 选择汉江武汉与襄阳后仍显示共同 104,200.8 km²、A 独有 50,638.2 km²、B 独有 0 km²。
+- 319 px 宽实际预览中 `documentElement.scrollWidth=304`、无横向溢出；加载、搜索和切图后采集到的 console error 为 0。
