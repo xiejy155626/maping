@@ -64,8 +64,8 @@ scripts/prepare_admin.py       国外 ADM1 原始相交、显示副本与省州�
 scripts/prepare_china_admin.py 中国 33 个省级教学边界处理与相交名单补充
 data/admin1/                 一级行政区原始 ZIP、获取与处理记录
 public/data/admin1/          名单索引、分区和内部边界显示资源
-scripts/prepare_world_basins.py 六个具名流域显示概览与来源记录
-public/data/basins/          世界流域概览 GeoJSON、gzip 与处理元数据
+scripts/prepare_world_water.py 全球真实河流与湖泊底图预处理
+public/data/world-water/      世界水系显示 GeoJSON、gzip 与来源记录
 ```
 
 ```sh
@@ -79,7 +79,7 @@ python scripts/prepare_admin.py
 python scripts/prepare_china_admin.py
 python scripts/prepare_places.py
 python scripts/fetch_basemaps.py
-python scripts/prepare_world_basins.py
+python scripts/prepare_world_water.py
 python scripts/prepare_client.py
 ```
 
@@ -95,9 +95,9 @@ API 的 outlet_lat/outlet_lng 可能回显点击位置，而不是独立吸附�
 
 ## 世界版图表达
 
-默认“世界流域图”不请求外部瓦片，使用 Natural Earth 海岸线和本地轻量流域概览。概览只绘制已有原始 API 缓存和出口核验的六个具名集水区：汉江、莱茵河、密西西比河、亚马孙河、尼罗河和墨累河；其余区域保持空白，不把课程样本冒充完整全球流域分类。概览在 EPSG:6933 按 12 km 做拓扑保持简化，面积、A/B 交集与差集仍使用未简化原始几何。
+默认“世界水系图”不请求外部瓦片，直接叠加 Natural Earth 1:10m 的真实全球河流中心线和湖面。底图包含 1,201 个 `River` 要素、1,355 个湖面要素，排除湖中线与运河；小比例尺数据用于世界尺度浏览，不宣称覆盖每条地方小河或完整水文调查。显示副本按 0.075° 做拓扑保持简化，原始河湖几何、面积、A/B 交集与差集仍使用未简化数据。
 
-第二种“卫星·行政地名”将 Natural Earth 一级行政线与用户提供的历史中国省级教学边界半透明叠加在 Esri 真实卫星影像上，并显示真实首府点；另有地形晕渲和 NASA GIBS Blue Marble 本地缓存模式。在线瓦片失败不影响世界流域、搜索河湖、核心集水区和 A/B 计算。NASA 复合影像不是实时观测。该中国数据缺少可确认来源与坐标系说明，不能用于标准地图合规或法定划界。若课程要求权威世界标准地图背景，仍需接入有合规审图号的底图并核查。详见 docs/CHECKLIST.md。
+第二种“卫星·行政地名”将 Natural Earth 一级行政线与用户提供的历史中国省级教学边界半透明叠加在 Esri 真实卫星影像上，并显示真实首府点；另有地形晕渲和 NASA GIBS Blue Marble 本地缓存模式。在线瓦片失败不影响世界河湖底图、搜索河湖、核心集水区和 A/B 计算。NASA 复合影像不是实时观测。该中国数据缺少可确认来源与坐标系说明，不能用于标准地图合规或法定划界。若课程要求权威世界标准地图背景，仍需接入有合规审图号的底图并核查。详见 docs/CHECKLIST.md。
 
 ## GitHub Pages
 
@@ -120,7 +120,7 @@ Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data
 
 ## 真实底图修订
 
-用户指出粗海陆轮廓像自绘示意图后，底图已改为真实遥感和地形服务。Esri 为在线第三方服务，未打包或批量缓存 Esri 瓦片；NASA GIBS 通过标准 WMS EPSG:3857 获取有限区域的复合影像，原响应存 JPEG，位置由真实请求 BBOX 决定，不使用生成式图像或手绘地形。
+世界水系默认底图来自 Natural Earth 1:10m 原始物理矢量，不使用生成式图像或手绘河线。卫星与地形服务来自 Esri，NASA GIBS 复合影像作为有限区域的本地备用背景。原始 ZIP、SHA256、要素数量、过滤规则和简化参数均保留在 `data/water-catalog/` 与 `public/data/world-water/`。
 
 ## 河流与湖泊搜索
 
@@ -136,7 +136,7 @@ Vite `base:'./'`，数据路径基于 `import.meta.env.BASE_URL`，没有 `/data
 
 首页取消固定的八个位置列表与全部点位标记，也不默认显示汉江分析。后台已有的真实出口数据继续用于可复现的集水区分析。普通单点模式只在名称匹配时显示“集水区分析出口”；进入 A/B 模式后，为让比较入口可直接操作，会明确列出八个可比较出口，并在选择 A 后自动切到 B。普通命名河线、湖面不冒充可划分的上游集水区。
 
-运行 python scripts/prepare_client.py 生成轻量名称索引、368 个行政显示分块、全球粗览与可校验 gzip。浏览器用 DecompressionStream 解码，旧浏览器/编码文件失败则回退普通 JSON；缓存 URL 包含内容哈希，避免更新后误读旧数据。行政模式按视野加载 10° 分块，缩小时加载 18 km 简化粗览；仅改变显示，原始统计、分析与导出几何不变。已创建的图层和影像备用层在切换中复用，避免重建全球图层。
+运行 python scripts/prepare_world_water.py 与 python scripts/prepare_client.py 生成全球河流/湖泊显示层、轻量名称索引、368 个行政显示分块、全球粗览与可校验 gzip。浏览器用 DecompressionStream 解码，旧浏览器/编码文件失败则回退普通 JSON；缓存 URL 包含内容哈希，避免更新后误读旧数据。行政模式按视野加载 10° 分块，缩小时加载 18 km 简化粗览；仅改变显示，原始统计、分析与导出几何不变。已创建的图层和影像备用层在切换中复用，避免重建全球图层。
 
 实测资源：搜索传输 1,843,030 → 298,384 字节；行政全球初次矢量 11,397,855 → 525,699 字节（另约 3 KB 分块索引），局部视野只请求相应分块。本机 50 次同排名查询从约 1,441 ms 降至 35 ms；约 41 倍是搜索计算加速，不是公网打开速度承诺。首次在线 Esri 服务仍受网络影响，本地 NASA 背景可用。详情见 docs/PERFORMANCE.md。
 

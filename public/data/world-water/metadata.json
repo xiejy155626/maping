@@ -1,0 +1,53 @@
+{
+  "title": "世界真实河湖水系底图",
+  "generated_at": "2026-12-08T03:05:20.256833+00:00",
+  "source": "Natural Earth 1:10m rivers/lake centerlines and lakes",
+  "coverage": "Named and unnamed Natural Earth 1:10m major water features. This is a small-scale global basemap, not a complete local hydrographic survey.",
+  "crs": "WGS 84 (EPSG:4326)",
+  "display_simplification_degrees": 0.075,
+  "analysis_note": "Original water-body geometry remains the source for search, analysis, and export.",
+  "resources": {
+    "river": {
+      "source_id": "ne_10m_rivers_lake_centerlines",
+      "source_zip": "data/water-catalog/ne_10m_rivers_lake_centerlines.zip",
+      "source_sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+      "source_record": {
+        "source": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+        "status": 200,
+        "fetched_at": "2026-12-03T06:14:51.618085+00:00",
+        "bytes": 2079507,
+        "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+        "note": "Successful inspected initial download reused from acquisition cache; original response headers were not retained."
+      },
+      "original_feature_count": 1473,
+      "display_feature_count": 1201,
+      "skipped_feature_count": 0,
+      "display_simplification_degrees": 0.075,
+      "display_only": true,
+      "output": "data/world-water/rivers.geojson",
+      "output_sha256": "6fe7efa92de066cc36e5c0ae1526c203daf590feeedbefdf45cc6e64a5f9dd98",
+      "output_bytes": 708028
+    },
+    "lake": {
+      "source_id": "ne_10m_lakes",
+      "source_zip": "data/water-catalog/ne_10m_lakes.zip",
+      "source_sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+      "source_record": {
+        "source": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+        "status": 200,
+        "fetched_at": "2026-12-03T06:12:05.898555+00:00",
+        "bytes": 2349685,
+        "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+        "note": "Successful inspected initial download reused from acquisition cache; original response headers were not retained."
+      },
+      "original_feature_count": 1355,
+      "display_feature_count": 1355,
+      "skipped_feature_count": 0,
+      "display_simplification_degrees": 0.075,
+      "display_only": true,
+      "output": "data/world-water/lakes.geojson",
+      "output_sha256": "2f0599c9c26715bf4e3113d1c27d88711579293aa6f76ede4de4acb663bf9bff",
+      "output_bytes": 679864
+    }
+  }
+}

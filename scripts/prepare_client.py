@@ -43,7 +43,7 @@ for y in range(-6,9):
   if not line.is_empty:features.append(dict(type='Feature',geometry=mapping(line),properties={'role':'internal-adm1-only'}))
   file=f'admin1/view/tile-{x}-{y}.json';save(DATA/file,dict(type='FeatureCollection',features=features));tiles.append(dict(file='data/'+file,bounds=bounds))
 save(OUT/'tiles.json',dict(tile_degrees=10,overview='data/admin1/view/overview.json',tiles=tiles,method='Display-only 10 degree clips from existing simplified ADM1; overview simplified 18 km; no changes to raw analytical geometry.'))
-paths=[DATA/'water/search.json',DATA/'admin1/index.json',DATA/'admin1/china/provinces.geojson',DATA/'admin1/china/metadata.json',DATA/'manifest.json',DATA/'land.geojson',DATA/'basemaps/manifest.json',DATA/'basins/world.geojson',DATA/'basins/metadata.json',*OUT.glob('*.json'),*(DATA/'comparisons').glob('*.json')]
+paths=[DATA/'water/search.json',DATA/'admin1/index.json',DATA/'admin1/china/provinces.geojson',DATA/'admin1/china/metadata.json',DATA/'manifest.json',DATA/'land.geojson',DATA/'basemaps/manifest.json',DATA/'world-water/rivers.geojson',DATA/'world-water/lakes.geojson',DATA/'world-water/metadata.json',*OUT.glob('*.json'),*(DATA/'comparisons').glob('*.json')]
 paths += [p for p in (DATA/'water').glob('*.json') if p.name not in ['index.json','search.json'] and p.stat().st_size>32768]
 if (DATA/'places/cities.json').exists():paths.append(DATA/'places/cities.json')
 paths += [DATA/(p['id']+'.json') for p in json.loads((DATA/'manifest.json').read_text(encoding='utf8'))]
